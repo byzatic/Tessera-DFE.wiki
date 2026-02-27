@@ -3,6 +3,13 @@ Tessera Data Flow Engine is a modular execution system based on directed acyclic
 
 ---
 
+## Документация (will be translated soon)
+- [Конфигурирование Tessera DFE](.docs%2Fengine%2Fconfiguration%2FRU_README_Tessera_Configuration.md)
+- [Общая структура проекта Tessera-DFE](.docs%2Fproject%2FRU_README_Main.md)
+- [Observability Tessera DFE](.docs%2Fobservability%2FRU_README_Tessera_Observability.md)
+
+---
+
 ## Getting to Know the Engine
 The engine is designed to execute graph computations defined as part of a project configuration. In the current version, evaluation proceeds from the leaves toward the root, enabling incremental aggregation of results and their propagation upward through the graph structure.
 
