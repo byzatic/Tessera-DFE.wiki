@@ -378,7 +378,7 @@ mvn -version
 
 Make sure both report Java 17.
 
-## Get the sources
+### Get the sources
 
 Clone the repository and enter the project directory:
 
@@ -389,7 +389,7 @@ cd Tessera-DFE
 
 If you want a specific release version, check out the corresponding tag or branch before building. The version embedded in artifacts is taken from `pom.xml` (for example, `0.1.4`).
 
-## Build with Maven
+### Build with Maven
 
 The standard build command is:
 
@@ -405,27 +405,27 @@ mvn clean package -DskipTests
 
 After the build completes, Maven writes all artifacts into the `target/` directory. This project is configured to produce more than one “runnable” option, so it is normal to see multiple JARs in `target/`.
 
-## What artifacts are produced
+### What artifacts are produced
 
 The build config is designed to support three practical deployment models.
 
-### 1) “Thin” JAR + dependencies directory (`target/lib/`)
+#### 1) “Thin” JAR + dependencies directory (`target/lib/`)
 
 The build uses the Maven Dependency Plugin to copy runtime dependencies into `target/lib` during the `package` phase. In addition, the Maven JAR Plugin is configured to add a `Class-Path` entry to the manifest and uses `lib/` as the classpath prefix. This model is convenient when you want a small application JAR and a separate directory with dependencies.
 
 In this mode you typically run the main JAR from `target/` and keep `target/lib/` next to it.
 
-### 2) Assembly “jar-with-dependencies” (single fat JAR)
+#### 2) Assembly “jar-with-dependencies” (single fat JAR)
 
 The Maven Assembly Plugin is configured with the `jar-with-dependencies` descriptor and is bound to the `package` phase. This produces a single JAR that contains the application classes and all dependencies. This is often the simplest artifact to run locally or ship to a server because you only need one file.
 
 The filename usually contains `jar-with-dependencies`.
 
-### 3) Shade “shaded” JAR (single fat JAR, shaded)
+#### 3) Shade “shaded” JAR (single fat JAR, shaded)
 
 The Maven Shade Plugin is also enabled and attaches a shaded artifact. Like the assembly JAR, this is a single file that contains dependencies, but it is built through shading, which can be useful if you need to handle dependency conflicts or resource merging more explicitly. The shaded artifact is attached to the build output, so you will see it in `target/` as an additional runnable JAR.
 
-## Verify build output
+### Verify build output
 
 After a successful build, inspect `target/` to see which runnable artifact you prefer:
 
@@ -439,7 +439,7 @@ In most setups you will find:
 - a shaded JAR (name depends on Maven’s attached artifact naming),
 - and the `target/lib/` directory with copied dependencies.
 
-## Run the engine (source build, no Docker)
+### Run the engine (source build, no Docker)
 
 When you run the engine without Docker, you typically control configuration using Java system properties (`-D...`). This mirrors the Docker runtime, where environment variables are translated into the same `-D` properties.
 
@@ -448,7 +448,7 @@ A common local layout is:
 - `./configurations/configuration.xml`
 - `./data/` (projects directory; source mode usually expects projects as directories rather than zipped archives)
 
-### Running the assembly fat JAR
+#### Running the assembly fat JAR
 
 Replace the JAR name below with the one you have in `target/`:
 
@@ -456,7 +456,7 @@ Replace the JAR name below with the one you have in `target/`:
 java   -DconfigFilePath="$PWD/configurations/configuration.xml"   -DdataDirectory="$PWD/data"   -DprojectName="MyAwesomeProject"   -jar target/tessera-dfe-0.1.4-jar-with-dependencies.jar
 ```
 
-### Running the shaded fat JAR
+#### Running the shaded fat JAR
 
 Again, replace the JAR name if it differs in your build:
 
@@ -464,21 +464,21 @@ Again, replace the JAR name if it differs in your build:
 java   -DconfigFilePath="$PWD/configurations/configuration.xml"   -DdataDirectory="$PWD/data"   -DprojectName="MyAwesomeProject"   -jar target/tessera-dfe-0.1.4-shaded.jar
 ```
 
-### Running the thin JAR + `target/lib`
+#### Running the thin JAR + `target/lib`
 
 If you choose the thin JAR model, keep `target/lib/` next to the JAR and run the main JAR from the `target/` directory. Since the manifest is configured with the classpath prefix `lib/`, the JVM can resolve dependencies from `target/lib/` as long as the directory structure is preserved.
 
-## Notes about dependencies
+### Notes about dependencies
 
 Tessera-DFE depends on the Tessera Workflow Toolkit libraries (`tessera-enginecommon-lib`, `tessera-storageapi-lib`, `tessera-service-lib`, `tessera-workflowroutine-lib`) and a set of common Java libraries (logging via SLF4J/Logback, configuration helpers, JSON parsing via Gson, and other utilities). The build output you run determines whether you need those dependencies externally (thin JAR + `target/lib`) or they are already bundled into a single runnable file (assembly/shaded).
 
-## Practical troubleshooting
+### Practical troubleshooting
 
 If `mvn package` fails with compiler errors, verify that Maven is running on Java 17. If the application starts but fails early, double-check that `configuration.xml` exists at the path provided by `-DconfigFilePath`, and that `dataDirectory` and `projectName` point to an existing project in the expected directory structure.
 
 ---
 
-## Contributing
+# Contributing
 
 Contributions are welcome and encouraged.
 
